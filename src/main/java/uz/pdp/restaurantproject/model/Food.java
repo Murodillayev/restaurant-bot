@@ -1,6 +1,9 @@
 package uz.pdp.restaurantproject.model;
 
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,18 +14,17 @@ import uz.pdp.restaurantproject.model.base.AuditableEntity;
 @NoArgsConstructor
 @Getter
 @Setter
+@Entity
+@Table(name = "foods")
 public class Food extends AuditableEntity {
 
     private String name;
 
-//    @Column(columnDefinition = "varchar(500)")
     private String description;
 
     private Double price;
     private String image; // fileId -> asdkljsadljksadljk
-//    private Boolean inCart;
 
-//    @Column(columnDefinition = "boolean default true")
     private Boolean active = true;
 
     private Integer totalAmount = 0;

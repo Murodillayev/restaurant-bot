@@ -1,5 +1,6 @@
 package uz.pdp.restaurantproject.model.base;
 
+import jakarta.persistence.MappedSuperclass;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,7 +8,7 @@ import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-//@MappedSuperclass
+@MappedSuperclass
 @Getter
 @Setter
 @AllArgsConstructor
