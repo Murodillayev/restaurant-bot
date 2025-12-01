@@ -18,5 +18,5 @@ public class AuditableEntity extends IdEntity {
     private LocalDateTime updatedAt;
     private String createdBy;
     private String updatedBy;
-    private Boolean deleted;
+    private Boolean deleted = false;
 }

@@ -4,6 +4,7 @@ package uz.pdp.restaurantproject.mapper;
 import uz.pdp.restaurantproject.model.Food;
 import uz.pdp.restaurantproject.model.dto.FoodCreateDto;
 import uz.pdp.restaurantproject.model.dto.FoodDto;
+import uz.pdp.restaurantproject.model.dto.FoodUpdateDto;
 import uz.pdp.restaurantproject.service.FileService;
 
 import java.util.List;
@@ -39,6 +40,19 @@ public class FoodMapper {
                 .build();
     }
 
+    public void fromDto(FoodUpdateDto dto, Food food) {
+        if (dto.getImage() != null) {
+            String url = fileService.upload(dto.getImage());
+            food.setImage(url);
+        }
+        food.setName(dto.getName());
+        food.setDescription(dto.getDescription());
+        food.setPrice(dto.getPrice());
+        food.setActive(dto.getActive());
+        food.setTotalAmount(dto.getTotalAmount());
+
+    }
+
     public Food fromDto(FoodCreateDto dto) {
         String url = fileService.upload(dto.getImage());
         Food food = new Food();
@@ -48,6 +62,7 @@ public class FoodMapper {
         food.setActive(dto.getActive());
         food.setTotalAmount(dto.getTotalAmount());
         food.setImage(url);
+        food.setDeleted(false);
         return food;
 
     }

@@ -12,10 +12,10 @@ import uz.pdp.restaurantproject.criteria.BaseCriteria;
 import uz.pdp.restaurantproject.model.dto.DataDto;
 import uz.pdp.restaurantproject.model.dto.FoodCreateDto;
 import uz.pdp.restaurantproject.model.dto.FoodDto;
+import uz.pdp.restaurantproject.model.dto.FoodUpdateDto;
 import uz.pdp.restaurantproject.service.FoodService;
 
 import java.io.IOException;
-import java.util.Collections;
 import java.util.List;
 
 @WebServlet("/food")
@@ -59,20 +59,20 @@ public class FoodServlet extends HttpServlet {
         String action = req.getParameter("action");
 
         switch (action) {
-            case "delete" -> delete(req, resp);
-            case "update" -> update(req, resp);
-            default -> create(req, resp);
+            case "delete" -> delete(req);
+            case "update" -> update(req);
+            default -> create(req);
         }
 
         resp.sendRedirect("/food");
     }
 
-    private void delete(HttpServletRequest req, HttpServletResponse resp) {
+    private void delete(HttpServletRequest req) {
         String id = req.getParameter("id");
         service.delete(id);
     }
 
-    private void create(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+    private void create(HttpServletRequest req) throws ServletException, IOException {
         String name = req.getParameter("name");
         String description = req.getParameter("description");
         Double price = Double.parseDouble(req.getParameter("price"));
@@ -90,7 +90,22 @@ public class FoodServlet extends HttpServlet {
 
     }
 
-    private void update(HttpServletRequest req, HttpServletResponse resp) {
+    private void update(HttpServletRequest req) throws ServletException, IOException {
+        String id = req.getParameter("id");
+        String name = req.getParameter("name");
+        String description = req.getParameter("description");
+        Double price = Double.parseDouble(req.getParameter("price"));
+        Integer quantity = Integer.parseInt(req.getParameter("quantity"));
+        Part part = req.getPart("image");
+        Boolean active = Boolean.parseBoolean(req.getParameter("active"));
 
+        service.update(FoodUpdateDto.builder()
+                .image(part)
+                .description(description)
+                .price(price)
+                .totalAmount(quantity)
+                .name(name)
+                .active(active)
+                .build(), id);
     }
 }

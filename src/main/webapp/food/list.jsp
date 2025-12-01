@@ -170,7 +170,7 @@
                         <input type="file" name="image" class="form-control" accept="image/*">
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="true" id="edit-active" name="active">
+                        <input class="form-check-input" type="checkbox" value="true" id="edit-active" name="active" >
                         <label class="form-check-label" for="edit-active">
                             Faol
                         </label>

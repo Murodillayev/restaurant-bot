@@ -2,14 +2,17 @@ package uz.pdp.restaurantproject.bot;
 
 import lombok.SneakyThrows;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
+import org.telegram.telegrambots.meta.api.methods.send.SendLocation;
 import org.telegram.telegrambots.meta.api.methods.send.SendMessage;
 import org.telegram.telegrambots.meta.api.objects.Update;
-import org.telegram.telegrambots.meta.generics.LongPollingBot;
+import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 public class RestaurantBot extends TelegramLongPollingBot {
-   private static RestaurantBot instance;
+    private static RestaurantBot instance;
+    private final MessageHandler messageHandler = new MessageHandler();
+    private final CallBackHandler callBackHandler = new CallBackHandler();
 
-    public static LongPollingBot getInstance() {
+    public static RestaurantBot getInstance() {
         if (instance == null) {
             instance = new RestaurantBot();
         }
@@ -23,16 +26,28 @@ public class RestaurantBot extends TelegramLongPollingBot {
     @Override
     @SneakyThrows
     public void onUpdateReceived(Update update) {
-        SendMessage sendMessage = new SendMessage();
-        sendMessage.enableMarkdown(true);
-        sendMessage.setChatId(update.getMessage().getChatId());
-        sendMessage.setText(update.getMessage().getText());
-        execute(sendMessage);
+        if (update.hasCallbackQuery()) {
+            callBackHandler.handle(update.getCallbackQuery());
+
+        } else if (update.hasMessage()) {
+            messageHandler.handle(update.getMessage());
+        }
 
     }
+
+    public int sendMessage(SendMessage message) {
+        try {
+           return execute(message).getMessageId();
+        } catch (TelegramApiException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
     @Override
     public String getBotUsername() {
         return "@onlayntaklifbot";
     }
+
+
 }

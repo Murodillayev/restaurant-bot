@@ -2,6 +2,7 @@ package uz.pdp.restaurantproject.repository;
 
 import uz.pdp.restaurantproject.criteria.BaseCriteria;
 import uz.pdp.restaurantproject.model.Food;
+import uz.pdp.restaurantproject.model.dto.DataDto;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,7 +39,7 @@ public class FoodRepositoryInMem implements FoodRepository {
         foods.remove(food);
     }
 
-    public List<Food> findAll(BaseCriteria criteria) {
-        return foods;
+    public DataDto<List<Food>> findAll(BaseCriteria criteria) {
+        return null;
     }
 }

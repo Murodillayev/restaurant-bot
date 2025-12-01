@@ -1,8 +1,11 @@
 package uz.pdp.restaurantproject.repository;
 
-import jakarta.persistence.*;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
+import uz.pdp.restaurantproject.config.JPAConfig;
 import uz.pdp.restaurantproject.criteria.BaseCriteria;
 import uz.pdp.restaurantproject.model.AuthUser;
+import uz.pdp.restaurantproject.model.dto.DataDto;
 
 import java.util.List;
 import java.util.Optional;
@@ -24,12 +27,11 @@ public class AuthUserRepository implements CrudRepository<AuthUser, String> {
     }
 
     @Override
-    public List<AuthUser> findAll(BaseCriteria criteria) {
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("restaurant_unit");
-        EntityManager em = emf.createEntityManager();
+    public DataDto<List<AuthUser>> findAll(BaseCriteria criteria) {
+        EntityManager em = JPAConfig.getEntityManager();
         TypedQuery<AuthUser> query = em.createQuery("from AuthUser", AuthUser.class);
         List<AuthUser> resultList = query.getResultList();
         em.close();
-        return resultList;
+        return new DataDto<>(resultList, 0);
     }
 }
